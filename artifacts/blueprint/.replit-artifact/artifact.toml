@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Blueprint"
+version = "1.0.0"
+id = "artifacts/blueprint"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22636
+
+[services.development]
+run = "pnpm --filter @workspace/blueprint run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/blueprint", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/blueprint/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22636"
+BASE_PATH = "/"
